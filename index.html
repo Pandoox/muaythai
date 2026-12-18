@@ -8,16 +8,93 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>
-.【entity-shopee¦canonical_name=Shopee】-banner{padding:28px 0}
-.【entity-shopee¦canonical_name=Shopee】-btn{display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(135deg,#ff7337,#ee4d2d);color:#fff;text-decoration:none;padding:22px 24px;border-radius:18px;font-family:'Inter',sans-serif;box-shadow:0 10px 35px rgba(238,77,45,.45);border:2px solid #ffb59d;animation:shopeePulse 1.6s infinite;text-align:center}
-.shopee-btn strong{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:1px;line-height:1}
-.shopee-btn small{display:block;font-size:14px;font-weight:600;opacity:.95;margin-top:4px}
-.shopee-icon{font-size:38px;line-height:1}
-.shopee-arrow{font-size:30px;font-weight:700}
-@keyframes shopeePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02);box-shadow:0 14px 45px rgba(238,77,45,.65)}}
-@media(max-width:600px){.shopee-btn strong{font-size:27px}.shopee-icon{font-size:30px}}
-</style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a; --bg2:#141414; --card:#1a1a1a;
+  --red:#e10600; --red2:#ff2a1f; --gold:#d4af37;
+  --text:#f5f0e6; --muted:#a8a29a; --orange:#ee4d2d;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
+.wrap{width:min(1120px,92%);margin:0 auto}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:99;background-image:url("data:image/svg+xml,[STRIPPED])}
+
+/* TOPO */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.25)}
+.topbar-inner{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:16px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:2px}
+.logo .dot{color:var(--red);margin:0 3px}
+.logo.small{font-size:24px}
+.whats-pill{display:flex;align-items:center;gap:8px;background:#25d366;color:#06130a;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:999px;font-size:14px;transition:.25s;white-space:nowrap}
+.whats-pill:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(37,211,102,.35)}
+
+/* HERO */
+.hero{position:relative;padding:90px 0 70px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(225,6,0,.28),transparent 55%),radial-gradient(circle at 85% 90%,rgba(212,175,55,.14),transparent 45%),linear-gradient(180deg,#111,#0a0a0a)}
+.hero::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:180px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:600;margin-bottom:22px}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,11vw,128px);line-height:.88;letter-spacing:2px;text-transform:uppercase}
+.hero h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--red2);text-shadow:0 0 35px rgba(225,6,0,.25)}
+.hero-inner>span{display:inline-block;margin-top:26px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.55);color:var(--gold);padding:10px 18px;border-radius:999px;font-weight:700}
+.hero-sub{max-width:680px;margin:24px auto 32px;color:var(--muted);font-size:17px;line-height:1.7}
+.cta{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:17px 34px;border-radius:999px;font-size:16px;transition:.25s;box-shadow:0 12px 35px rgba(225,6,0,.4)}
+.cta:hover{background:var(--red2);transform:translateY(-3px) scale(1.02)}
+
+/* SHOPEE */
+.shopee-banner{padding:34px 0 6px}
+.shopee-btn{display:flex;align-items:center;justify-content:center;gap:16px;background:linear-gradient(135deg,#ff7337,#ee4d2d 55%,#d73211);color:#fff;text-decoration:none;padding:24px;border-radius:20px;border:2px solid #ffb59d;box-shadow:0 14px 40px rgba(238,77,45,.45);text-align:center;animation:pulse 1.6s infinite;transition:.25s}
+.shopee-btn:hover{transform:scale(1.015)}
+.shopee-btn strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,5vw,44px);letter-spacing:2px;line-height:1}
+.shopee-btn small{display:block;margin-top:6px;font-weight:600;font-size:14px}
+.shopee-icon{font-size:42px}
+.shopee-arrow{font-size:34px;font-weight:800}
+@keyframes pulse{0%,100%{box-shadow:0 14px 40px rgba(238,77,45,.4)}50%{box-shadow:0 14px 55px rgba(238,77,45,.75)}}
+
+/* GALERIA */
+.gallery-section{padding:75px 0}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,64px);letter-spacing:2px;text-align:center;text-transform:uppercase}
+.section-title::after{content:"";display:block;width:80px;height:4px;background:var(--red);margin:16px auto 0;border-radius:99px}
+.section-sub{text-align:center;color:var(--muted);margin:16px 0 42px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.gallery>*{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;transition:.3s;cursor:pointer}
+.gallery>*:hover{transform:translateY(-7px);border-color:rgba(212,175,55,.6);box-shadow:0 20px 45px rgba(0,0,0,.55)}
+.gallery img{width:100%;height:300px;object-fit:cover;display:block;transition:.4s}
+.gallery>*:hover img{transform:scale(1.06)}
+.gallery h3,.gallery p{padding:16px 18px}
+.gallery h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;padding-bottom:0}
+.gallery p{color:var(--muted);line-height:1.5;padding-top:6px}
+
+/* FAIXA */
+.strip{background:linear-gradient(90deg,#160404,#1c1204,#160404);border-top:1px solid rgba(212,175,55,.25);border-bottom:1px solid rgba(212,175,55,.25);padding:42px 0}
+.strip-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.strip-num{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--red2)}
+.strip-item p{color:var(--text);font-weight:600;margin-top:6px;line-height:1.5}
+
+/* RODAPÉ */
+.footer{padding:34px 0;background:#070707}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.footer a{color:var(--gold);text-decoration:none;font-weight:700}
+.footer a:hover{text-decoration:underline}
+
+/* CELULAR */
+@media(max-width:700px){
+  .topbar-inner{padding:13px 0}
+  .logo{font-size:24px}
+  .whats-pill{padding:10px 13px;font-size:13px}
+  .hero{padding:62px 0 52px}
+  .eyebrow{letter-spacing:2px;line-height:1.8}
+  .shopee-btn{gap:10px;padding:20px 14px}
+  .shopee-icon{font-size:32px}
+  .shopee-arrow{display:none}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:14px}
+  .gallery img{height:190px}
+  .strip-inner{grid-template-columns:1fr;gap:28px}
+  .footer-inner{justify-content:center;text-align:center}
+}
+@media(max-width:420px){
+  .gallery{grid-template-columns:1fr}
+  .gallery img{height:280px}
+  .whats-pill svg{display:none}
+}
 </head>
 <body>
 
